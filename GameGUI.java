@@ -12,6 +12,7 @@ import java.io.File;
 import javax.imageio.ImageIO;
 
 import java.util.Random;
+import java.util.Scanner;
 
 /**
  * A Game board on which to place and move players.
@@ -35,6 +36,9 @@ public class GameGUI extends JComponent
   int x = START_LOC_X; 
   int y = START_LOC_Y;
 
+  // score of player
+  int score = 0;
+
   // grid image to show in background
   private Image bgImage;
 
@@ -51,7 +55,7 @@ public class GameGUI extends JComponent
   private Rectangle[] prizes;
   private int totalTraps;
   private Rectangle[] traps;
-
+  
   // scores, sometimes awarded as (negative) penalties
   private int prizeVal = 10;
   private int trapVal = 5;
