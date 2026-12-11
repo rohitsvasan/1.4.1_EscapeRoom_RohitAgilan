@@ -53,8 +53,66 @@ public class EscapeRoom
     // set up game
     boolean play = true;
     while (play)
-    {
-
+    { 
+		System.out.print("Enter command: ");
+		String input = in.nextLine().trim().toLowerCase();
+        // Requirement 3: Move player 1 space 
+            if (input.equals("right") || input.equals("r")) {
+                score += game.movePlayer(STEP, 0);
+                System.out.println("Moved RIGHT. Steps: " + game.getSteps() + " | Current Score: " + score);
+            } 
+            else if (input.equals("left") || input.equals("l")) {
+                score += game.movePlayer(-STEP, 0);
+                System.out.println("Moved LEFT. Steps: " + game.getSteps() + " | Current Score: " + score);
+            } 
+            else if (input.equals("up") || input.equals("u")) {
+                score += game.movePlayer(0, -STEP);
+                System.out.println("Moved UP. Steps: " + game.getSteps() + " | Current Score: " + score);
+            } 
+            else if (input.equals("down") || input.equals("d")) {
+                score += game.movePlayer(0, STEP);
+                System.out.println("Moved DOWN. Steps: " + game.getSteps() + " | Current Score: " + score);
+            } 
+            // Requirement 5: Jump over a space (120 pixels)
+            else if (input.equals("jump") || input.equals("j")) {
+                score += game.movePlayer(STEP * 2, 0);
+                System.out.println("JUMPED 2 spaces RIGHT. Current Score: " + score);
+            } 
+            // Requirement 4: Check and spring a trap at current position
+            else if (input.equals("trap") || input.equals("spring")) {
+                if (game.isTrap(0, 0)) {
+                    score += game.springTrap(0, 0);
+                    System.out.println("TRAP SPRUNG! Score updated: " + score);
+                } else {
+                    System.out.println("No active trap at your current location.");
+                }
+            } 
+            // Requirement 6: Pick up a prize at current position
+            else if (input.equals("pickup") || input.equals("p")) {
+                score += game.pickupPrize();
+                System.out.println("Current Score: " + score);
+            } 
+            // Requirement 7: Replay the game
+            else if (input.equals("replay")) {
+                score += game.replay();
+                System.out.println("Game REPLAYED. Score updated: " + score);
+            } 
+            // Requirement 9: Show help message (Does NOT update score)
+            else if (input.equals("help") || input.equals("?")) {
+                System.out.println("\n--- VALID COMMANDS ---");
+                System.out.println("Movement : 'right' (r), 'left' (l), 'up' (u), 'down' (d)");
+                System.out.println("Jump     : 'jump' (j)");
+                System.out.println("Actions  : 'pickup' (p), 'trap', 'replay'");
+                System.out.println("System   : 'help' (?), 'quit' (q)\n");
+            }
+            // Requirement 10: Quit command (quits the game)
+            else if (input.equals("quit") || input.equals("q")) {
+                playing = false;
+            } 
+            else {
+                System.out.println("Invalid command. Type 'help' or '?' for a list of commands.");
+            }
+        }
       // get user command and validate
       System.out.print("Enter command:");
       String input = UserInput.getValidInput(validCommands);
@@ -62,7 +120,10 @@ public class EscapeRoom
 	    /* process user commands*/
     
       /* uncomment when user quits */
-      // play = false;
+	  else if (input.equals("quit") || input.equals("q")) {
+      play = false;
+	  score += game.endGame();
+      System.out.println("Game Over! Total Steps: " + game.getSteps() + " | Final Score: " + score);
     }
 
     score += game.endGame();
