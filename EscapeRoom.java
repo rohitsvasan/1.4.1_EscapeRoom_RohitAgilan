@@ -113,7 +113,8 @@ public class EscapeRoom
                 System.out.println("Invalid command. Type 'help' or '?' for a list of commands.");
             }
         }
-      // get user command and validate
+	  
+	  // get user command and validate
       System.out.print("Enter command:");
       String input = UserInput.getValidInput(validCommands);
 
@@ -132,5 +133,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
-        
