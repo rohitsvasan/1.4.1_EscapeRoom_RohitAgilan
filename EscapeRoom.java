@@ -195,23 +195,14 @@ public class EscapeRoom
         score += game.movePlayer(0, m * 2);
         System.out.println("JUMPED 2 spaces DOWN. Steps: " + game.getSteps() + "  Current Score: " + score);
       } 
-      // Check and spring an adjacent trap
+      // Check and spring a trap at the player's current position
       else if (input.equals("trap") || input.equals("spring")) {
-        if (game.isTrap(m, 0)) {
-          score += game.springTrap(m, 0);
-          System.out.println("TRAP SPRUNG! Current Score: " + score);
-        } else if (game.isTrap(-m, 0)) {
-          score += game.springTrap(-m, 0);
-          System.out.println("TRAP SPRUNG! Current Score: " + score);
-        } else if (game.isTrap(0, m)) {
-          score += game.springTrap(0, m);
-          System.out.println("TRAP SPRUNG! Current Score: " + score);
-        } else if (game.isTrap(0, -m)) {
-          score += game.springTrap(0, -m);
+        if (game.isTrap(0, 0)) {
+          score += game.springTrap(0, 0);
           System.out.println("TRAP SPRUNG! Current Score: " + score);
         } else {
           score += game.springTrap(0, 0);
-          System.out.println("No trap nearby! Penalty applied. Current Score: " + score);
+          System.out.println("No trap here! Penalty applied. Current Score: " + score);
         }
       } 
       // Pick up a prize at current position
