@@ -39,36 +39,36 @@ public class EscapeRoom
       // Move player 1 space 
       if (input.equals("right") || input.equals("r")) {
         score += game.movePlayer(m, 0);
-        System.out.println("Moved right. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Moved right. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("left") || input.equals("l")) {
         score += game.movePlayer(-m, 0);
-        System.out.println("Moved left. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Moved left. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("up") || input.equals("u")) {
         score += game.movePlayer(0, -m);
-        System.out.println("Moved up. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Moved up. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("down") || input.equals("d")) {
         score += game.movePlayer(0, m);
-        System.out.println("Moved down. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Moved down. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       // Jump over a space (120 pixels) in all 4 directions
       else if (input.equals("jump") || input.equals("jr")) {
         score += game.movePlayer(m * 2, 0);
-        System.out.println("JUMPED 2 spaces right. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Jumped 2 spaces right. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("jumpleft") || input.equals("jl")) {
         score += game.movePlayer(-m * 2, 0);
-        System.out.println("JUMPED 2 spaces left. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Jumped 2 spaces left. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("jumpup") || input.equals("ju")) {
         score += game.movePlayer(0, m * 2);
-        System.out.println("JUMPED 2 spaces up. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Jumped 2 spaces up. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("jumpdown") || input.equals("jd")) {
         score += game.movePlayer(0, -m * 2);
-        System.out.println("JUMPED 2 spaces down. Steps: " + game.getSteps() + "  Current Score: " + score);
+        System.out.println("Jumped 2 spaces down. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       // Check and spring an adjacent trap
       else if (input.equals("trap") || input.equals("spring")) {
@@ -112,7 +112,7 @@ public class EscapeRoom
       else if (input.equals("quit") || input.equals("q")) {
         play = false;
         score += game.endGame();
-        System.out.println("Game Over! Total Steps: " + game.getSteps() + "| Final Score: " + score);
+        System.out.println("Game over! Total steps: " + game.getSteps() + "| Final score: " + score);
       }
       else {
         System.out.println("Invalid command. Type 'help' or '?' for a list of commands.");
