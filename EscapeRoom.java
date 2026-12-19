@@ -64,11 +64,11 @@ public class EscapeRoom
         System.out.println("Jumped 2 spaces left. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("jumpup") || input.equals("ju")) {
-        score += game.movePlayer(0, m * 2);
+        score += game.movePlayer(0, -m * 2);
         System.out.println("Jumped 2 spaces up. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       else if (input.equals("jumpdown") || input.equals("jd")) {
-        score += game.movePlayer(0, -m * 2);
+        score += game.movePlayer(0, m * 2);
         System.out.println("Jumped 2 spaces down. Steps: " + game.getSteps() + " Current Score: " + score);
       } 
       // Check and spring an adjacent trap
