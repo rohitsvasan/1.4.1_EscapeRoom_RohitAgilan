@@ -228,7 +228,7 @@ public class EscapeRoom
       else if (input.equals("quit") || input.equals("q")) {
         play = false;
         score += game.endGame();
-        System.out.println("Game Over! Total Steps: " + game.getSteps() + " | Final Score: " + score);
+        System.out.println("Game Over! Total Steps: " + game.getSteps() + " Final Score: " + score);
       }
       else {
         System.out.println("Invalid command. Type 'help' or '?' for a list of commands.");
