@@ -86,7 +86,7 @@ public class EscapeRoom
           System.out.println("Trap sprung! Current Score: " + score);
         } else {
           score += game.springTrap(0, 0);
-          System.out.println("No trap nearby! Penalty applied. Current Score: " + score);
+          System.out.println("No trap nearby, penalty applied. Current Score: " + score);
         }
       } 
       // Pick up a prize at current position
@@ -98,7 +98,7 @@ public class EscapeRoom
       else if (input.equals("replay")) {
         System.out.println("Steps taken before replay: " + game.getSteps());
         score = game.replay();
-        System.out.println("Game replayed. Score reset to: " + score);
+        System.out.println("Game replayed, score is reset to: " + score);
       } 
       // Show help message
       else if (input.equals("help") || input.equals("?")) {
