@@ -3,6 +3,10 @@ Project Backlog:
 
 
 
+<img width="1342" height="1184" alt="image" src="https://github.com/user-attachments/assets/f821ea1a-3427-4efd-bfa7-95cf76e6fc2f" />
 
 
-<img width="714" height="614" alt="image" src="https://github.com/user-attachments/assets/ac178d10-7afe-4477-b6cb-5cb32c55015a" />
+
+
+
+
