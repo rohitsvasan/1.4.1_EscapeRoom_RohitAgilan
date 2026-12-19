@@ -16,7 +16,7 @@ public class EscapeRoom
 {
   public static void main(String[] args) 
   {      
-    // welcome message
+    // welcome message for the player
     System.out.println("Welcome to EscapeRoom!");
     System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
     System.out.println("and pick up all the prizes!\n");
@@ -25,6 +25,7 @@ public class EscapeRoom
     game.createBoard();
 
     // size of move
+    int m = 60;
     int score = 0;
 
     Scanner in = new Scanner(System.in);
